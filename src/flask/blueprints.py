@@ -193,6 +193,9 @@ class Blueprint(Scaffold):
         if "." in name:
             raise ValueError("'name' may not contain a dot '.' character.")
 
+        if not name or not name.strip():
+            raise ValueError("'name' may not be empty.")
+
         self.name = name
         self.url_prefix = url_prefix
         self.subdomain = subdomain
